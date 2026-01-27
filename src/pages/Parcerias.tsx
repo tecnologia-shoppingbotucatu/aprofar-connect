@@ -18,6 +18,12 @@ import { useState } from "react";
 
 const partners = [
   {
+    name: "BeeOz",
+    description: "Produtos à base de Mel e Plantas",
+    logo: "https://res.cloudinary.com/do4yne8px/image/upload/v1769536819/unnamed_lwh5io.png",
+    website: "https://beeoz.com.br/",
+  },
+  {
     name: "Pádua Dedetizadora",
     description: "Controle de pragas e dedetização",
     logo: "https://yata-apix-da704572-757e-49fa-85ce-219b4e31c25e.s3-object.locaweb.com.br/45982b34e0a54ce8ada0b1d3935680c0.png",
@@ -31,12 +37,6 @@ const partners = [
     name: "CCPinfo",
     description: "Soluções em tecnologia",
     logo: "https://yata-apix-da704572-757e-49fa-85ce-219b4e31c25e.s3-object.locaweb.com.br/59f3f23636ac461c9d9d26bb1bb38332.png",
-  },
-  {
-    name: "BeeOz",
-    description: "Produtos à base de Mel e Plantas",
-    logo: "https://res.cloudinary.com/do4yne8px/image/upload/v1769536819/unnamed_lwh5io.png",
-    website: "https://beeoz.com.br/",
   },
 ];
 
