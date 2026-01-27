@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev:*)",
+      "Bash(npm install)",
+      "Bash(gh:*)",
+      "Bash(winget install:*)",
+      "Bash(cmd /c \"where gh\")",
+      "Bash(cmd /c \"\"\"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\"\" --version\")",
+      "Bash(powershell -Command \"Get-Command gh -ErrorAction SilentlyContinue | Select-Object Source\")",
+      "Bash(powershell -Command \"& ''C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe'' --version\")",
+      "Bash(powershell -Command \"& ''C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe'' auth login\")",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

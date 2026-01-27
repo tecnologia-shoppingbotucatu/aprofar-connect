@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 140 57% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 140 47% 24%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 357 78% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 20% 91%;
+    --input: 214 20% 91%;
+    --ring: 140 57% 32%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --hero-pattern: radial-gradient(circle at 2px 2px, hsl(140 57% 32% / 0.05) 1px, transparent 0);
+    --glass-bg: 0 0% 100% / 0.85;
+    --shadow-primary: 0 10px 40px -10px hsl(140 57% 32% / 0.3);
+    --shadow-xl: 0 25px 50px -12px hsl(215 25% 15% / 0.15);
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 140 50% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 140 40% 35%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 357 78% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 140 50% 45%;
+
+    --glass-bg: 222 47% 6% / 0.85;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .glass-nav {
+    backdrop-filter: blur(10px);
+    background-color: hsl(var(--glass-bg));
+  }
+
+  .hero-pattern {
+    background-image: var(--hero-pattern);
+    background-size: 24px 24px;
+  }
+
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-xl);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
