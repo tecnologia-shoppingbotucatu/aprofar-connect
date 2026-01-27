@@ -1,19 +1,21 @@
 import { useState } from "react";
 import { Menu, X, MessageCircle, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
 
 const navLinks = [
-  { label: "Início", href: "#", active: true },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Serviços", href: "#servicos" },
-  { label: "Associação", href: "#associacao" },
-  { label: "Jornal", href: "#jornal" },
-  { label: "Notícias", href: "#noticias" },
-  { label: "Parcerias", href: "#parcerias" },
+  { label: "Início", href: "/" },
+  { label: "Sobre", href: "/sobre" },
+  { label: "Serviços", href: "/servicos" },
+  { label: "Associação", href: "/associacao" },
+  { label: "Jornal", href: "/jornal" },
+  { label: "Notícias", href: "/noticias" },
+  { label: "Parcerias", href: "/parcerias" },
 ];
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   return (
     <>
@@ -21,35 +23,34 @@ export function Header() {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <div className="flex items-center">
-              <div className="bg-card p-2 rounded-lg shadow-sm border border-border">
-                <div className="h-10 md:h-12 flex items-center gap-2">
-                  <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                    <span className="text-primary-foreground font-display font-bold text-lg">A</span>
-                  </div>
-                  <span className="font-display font-bold text-foreground text-xl hidden sm:block">APROFAR</span>
-                </div>
-              </div>
-            </div>
+            <Link to="/" className="flex items-center">
+              <img
+                src="https://res.cloudinary.com/do4yne8px/image/upload/v1769534008/WhatsApp_Image_2026-01-27_at_10.13.05_kcdewb.jpg"
+                alt="APROFAR Logo"
+                className="h-12 md:h-16 w-auto object-contain"
+              />
+            </Link>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center space-x-1">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.href}
                   className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                    link.active
+                    location.pathname === link.href
                       ? "text-primary bg-primary/10"
                       : "text-foreground hover:bg-muted"
                   }`}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
-              <Button className="ml-2 shadow-md">
-                Bolsa Emprego
-              </Button>
+              <Link to="/bolsa-emprego">
+                <Button className="ml-2 shadow-md">
+                  Bolsa Emprego
+                </Button>
+              </Link>
             </nav>
 
             {/* Mobile Menu Button */}
@@ -67,22 +68,24 @@ export function Header() {
           <div className="lg:hidden border-t border-border bg-card">
             <nav className="container mx-auto px-4 py-4 flex flex-col space-y-2">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.href}
                   className={`px-4 py-3 rounded-md text-sm font-medium transition-colors ${
-                    link.active
+                    location.pathname === link.href
                       ? "text-primary bg-primary/10"
                       : "text-foreground hover:bg-muted"
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
-              <Button className="mt-2 w-full">
-                Bolsa Emprego
-              </Button>
+              <Link to="/bolsa-emprego" onClick={() => setMobileMenuOpen(false)}>
+                <Button className="mt-2 w-full">
+                  Bolsa Emprego
+                </Button>
+              </Link>
             </nav>
           </div>
         )}

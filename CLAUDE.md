@@ -12,6 +12,23 @@ npm run test         # Run Vitest (single run)
 npm run test:watch   # Run Vitest in watch mode
 ```
 
+## Startup
+
+Always start the development server on port 8080. If the port is occupied, kill the process first:
+
+**Windows:**
+```bash
+# Kill process on port 8080 and start
+for /f "tokens=5" %a in ('netstat -ano ^| findstr :8080') do taskkill /PID %a /F
+npm run dev
+```
+
+**Linux/Mac:**
+```bash
+# Kill process on port 8080 and start
+lsof -ti:8080 | xargs kill -9 2>/dev/null; npm run dev
+```
+
 ## Architecture
 
 **Tech Stack:** Vite + React 18 + TypeScript + Tailwind CSS + shadcn-ui

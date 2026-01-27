@@ -20,11 +20,12 @@ export function Footer() {
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           {/* About */}
           <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-10 h-10 bg-primary-foreground rounded-lg flex items-center justify-center">
-                <span className="text-primary font-display font-bold text-lg">A</span>
-              </div>
-              <span className="font-display font-bold text-xl">APROFAR</span>
+            <div className="mb-6">
+              <img
+                src="https://res.cloudinary.com/do4yne8px/image/upload/v1769534008/WhatsApp_Image_2026-01-27_at_10.13.05_kcdewb.jpg"
+                alt="APROFAR Logo"
+                className="h-14 w-auto object-contain"
+              />
             </div>
             <p className="text-secondary-foreground/70 max-w-md">
               A APROFAR é a voz dos proprietários e profissionais de farmácia, lutando pela excelência no atendimento e saúde pública no Estado de São Paulo.
